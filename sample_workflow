@@ -1,0 +1,28 @@
++------------------+
+|   Salesforce     |
+|  (Cases Object)  |
++--------+---------+
+         |
+         |  New/Updated Case
+         |  (Priority = High)
+         ▼
++--------------------------+
+|        Workato           |
+|  Recipe Processing       |
+|--------------------------|
+| - Trigger (Case Update)  |
+| - Search Jira Issue      |
+| - IF Condition           |
+|   → Update OR Create     |
+| - Error Handling         |
++-----------+--------------+
+            |
+     +------+------+
+     |             |
+     ▼             ▼
++-----------+   +-----------+
+|   Jira    |   |   Slack   |
+| (Issues)  |   | (Notify)  |
++-----------+   +-----------+
+   Create /        Alert Team
+   Update Issue
